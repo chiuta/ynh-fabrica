@@ -55,10 +55,11 @@ jobs:
         if: github.event.inputs.action != 'list'
         env:
           FABRICA_ORG: ${{ vars.FABRICA_ORG }}
+          ACTION: ${{ github.event.inputs.action }}
         run: |
           python3 tools/render_status.py
           git config user.name "Alexio"
           git config user.email "alexio@trom.tf"
           git add -A queue STATUS.md
-          git commit -m "Decizie manuală: ${{ github.event.inputs.action }}" || echo "nimic de comis"
+          git commit -m "Decizie manuală: $ACTION" || echo "nimic de comis"
           git push

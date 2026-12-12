@@ -15,8 +15,9 @@ on:
         description: "1 = nu publica depozitele"
         default: "0"
 
+# Implicit doar citire; scrierea în depozit o primește numai jobul `record` (commit-ul cu rezultate).
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: fabrica
@@ -66,8 +67,12 @@ jobs:
       FABRICA_ORG: ${{ vars.FABRICA_ORG }}
       GH_TOKEN: ${{ secrets.FABRICA_TOKEN }}
       DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # GITHUB_TOKEN nu rămâne în .git/config, unde l-ar putea citi agentul
       - uses: actions/setup-node@v4
         with:
           node-version: latest
@@ -87,6 +92,8 @@ jobs:
           retention-days: 14
 
   record:
+    permissions:
+      contents: write
     needs: [pick, build]
     if: always() && needs.pick.outputs.count != '0'
     runs-on: ubuntu-26.04
