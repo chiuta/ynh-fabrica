@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalare unelte
+        run: pip install pyyaml shellcheck-py
+      - name: Compilare Python
+        run: python -m compileall -q tools tests
+      - name: Teste unitare
+        run: python -m unittest discover -s tests -t . -v
+      - name: shellcheck
+        run: shellcheck -S warning tools/*.sh
+      - name: Validare YAML (workflow-uri)
+        run: python -c "import yaml,glob,sys; [yaml.safe_load(open(f)) for f in glob.glob('.github/workflows/*.yml')]; print('yaml ok')"

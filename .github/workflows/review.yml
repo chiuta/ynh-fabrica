@@ -1,0 +1,64 @@
+name: Decizie manuală
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Acțiune"
+        type: choice
+        options: [list, approve, reject, retry]
+      id:
+        description: "ID aplicație (din wishlist); pentru list: filtru opțional"
+        default: ""
+      license:
+        description: "Pentru approve: licență SPDX (opțional dacă e deja detectată)"
+        default: ""
+      archetype:
+        description: "Pentru approve: static|binary|php|python|node|source-build|other (obligatoriu pe gazde fără API)"
+        default: ""
+      note:
+        description: "Pentru reject: motiv"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fabrica
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Execută
+        env:
+          ACTION: ${{ github.event.inputs.action }}
+          APP: ${{ github.event.inputs.id }}
+          LIC: ${{ github.event.inputs.license }}
+          ARCH: ${{ github.event.inputs.archetype }}
+          NOTE: ${{ github.event.inputs.note }}
+        run: |
+          cd tools
+          case "$ACTION" in
+            list)    python3 review.py list "$APP" | tee "$GITHUB_STEP_SUMMARY" ;;
+            approve) python3 review.py approve "$APP" ${LIC:+--license "$LIC"} ${ARCH:+--archetype "$ARCH"} ;;
+            reject)  python3 review.py reject "$APP" --note "$NOTE" ;;
+            retry)   python3 review.py retry "$APP" ;;
+          esac
+      - name: Randare STATUS.md și commit
+        if: github.event.inputs.action != 'list'
+        env:
+          FABRICA_ORG: ${{ vars.FABRICA_ORG }}
+        run: |
+          python3 tools/render_status.py
+          git config user.name "Alexio"
+          git config user.email "alexio@trom.tf"
+          git add -A queue STATUS.md
+          git commit -m "Decizie manuală: ${{ github.event.inputs.action }}" || echo "nimic de comis"
+          git push

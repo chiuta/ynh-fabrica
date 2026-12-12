@@ -1,0 +1,113 @@
+name: Împachetează următoarele aplicații
+
+on:
+  schedule:
+    - cron: "43 4 * * 3"   # miercuri; lot mic, ca să nu încarci GitHub și bugetul API
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Câte aplicații (max 5)"
+        default: "3"
+      only:
+        description: "Doar acest id din wishlist (opțional)"
+        default: ""
+      dry_run:
+        description: "1 = nu publica depozitele"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fabrica
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      apps: ${{ steps.pick.outputs.apps }}
+      count: ${{ steps.pick.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - id: pick
+        env:
+          MAX_MONTHLY_USD: ${{ vars.MAX_MONTHLY_USD || '30' }}
+          MAX_PER_MONTH: ${{ vars.MAX_PER_MONTH || '20' }}
+          ARGS: ${{ github.event.inputs.count || '3' }}
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then python3 tools/pick_next.py "$ARGS" --only "$ONLY"; else python3 tools/pick_next.py "$ARGS"; fi
+
+  build:
+    needs: pick
+    if: needs.pick.outputs.count != '0'
+    runs-on: ${{ vars.RUNNER || 'ubuntu-26.04' }}   # RUNNER = etichetă runner propriu (vezi docs/RUNNER.md)
+    timeout-minutes: 60
+    strategy:
+      max-parallel: 1        # câte unul pe rând: consum și risc minime
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.pick.outputs.apps) }}
+    env:
+      APP_ID: ${{ matrix.app.id }}
+      APP_NAME: ${{ matrix.app.name }}
+      APP_UPSTREAM: ${{ matrix.app.upstream }}
+      APP_LICENSE: ${{ matrix.app.license }}
+      APP_DESCRIPTION: ${{ matrix.app.description }}
+      ARCHETYPE: ${{ matrix.app.archetype }}
+      MIN_LEVEL: ${{ vars.MIN_LEVEL || '4' }}
+      MAX_BUDGET_USD: ${{ vars.MAX_BUDGET_USD || '2.00' }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FABRICA_ORG: ${{ vars.FABRICA_ORG }}
+      GH_TOKEN: ${{ secrets.FABRICA_TOKEN }}
+      DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: latest
+      - name: Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+      - name: LXD pentru package_check (vezi tools/setup_lxd.sh)
+        run: bash tools/setup_lxd.sh
+      - name: Generare, verificare, publicare
+        run: sg lxd -c "bash tools/build_one.sh"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.app.id }}
+          path: |
+            results/
+            work/*.log
+          retention-days: 14
+
+  record:
+    needs: [pick, build]
+    if: always() && needs.pick.outputs.count != '0'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          path: collected
+      - name: Actualizează coada și STATUS.md
+        env:
+          FABRICA_ORG: ${{ vars.FABRICA_ORG }}
+        run: |
+          python3 tools/record_results.py collected
+          python3 tools/render_status.py
+          python3 tools/render_catalog.py
+          git config user.name "Alexio"
+          git config user.email "alexio@trom.tf"
+          git add -A queue STATUS.md docs
+          git commit -m "Rezultate împachetare" || echo "nimic de comis"
+          git push
