@@ -23,7 +23,7 @@ ynh-fabrica чітать wishlist YunoHost, лишать лем проґрамы
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [Каталоґ пакетів](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [Каталоґ пакетів](https://chiuta.ro/ynh-fabrica/catalog/)
 - [Технічна документація (по румуньскы)](../TEHNIC.md)
 
 Ліцензія: Apache-2.0. Запакованы проґрамы задержують свої властны ліцензії.

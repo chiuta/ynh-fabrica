@@ -10,7 +10,7 @@ from site_strings import KEYS, LANGS, T  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "https://github.com/chiuta/ynh-fabrica"
-PAGES = "https://chiuta.github.io/ynh-fabrica/"
+PAGES = "https://chiuta.ro/ynh-fabrica/"   # chiuta.github.io are domeniul propriu chiuta.ro
 SUPPORT = "https://buymeacoffee.com/echo.of.the.strings"
 COPYRIGHT = "Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio)"
 INSTALL_CMD = "sudo yunohost app install https://github.com/ORG/ID_ynh"

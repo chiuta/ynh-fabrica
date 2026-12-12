@@ -23,7 +23,7 @@ ynh-fabrica legge la wishlist di YunoHost, tiene solo le applicazioni con licenz
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [Catalogo dei pacchetti](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [Catalogo dei pacchetti](https://chiuta.ro/ynh-fabrica/catalog/)
 - [Documentazione tecnica (in rumeno)](../TEHNIC.md)
 
 Licenza: Apache-2.0. Le applicazioni impacchettate mantengono le proprie licenze originali.

@@ -23,7 +23,7 @@ ynh-fabrica čte wishlist YunoHostu, ponechává jen aplikace se svobodnými lic
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [Katalog balíčků](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [Katalog balíčků](https://chiuta.ro/ynh-fabrica/catalog/)
 - [Technická dokumentace (v rumunštině)](../TEHNIC.md)
 
 Licence: Apache-2.0. Zabalené aplikace si ponechávají vlastní původní licence.

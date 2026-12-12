@@ -23,7 +23,7 @@ ynh-fabrica YunoHost wishlist'ni oqup, ğayrı serbest lisenziyalı cilbentlerni
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [Paketler katalogı](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [Paketler katalogı](https://chiuta.ro/ynh-fabrica/catalog/)
 - [Teknik vesiqalar (romence)](../TEHNIC.md)
 
 Lisenziya: Apache-2.0. Paketlengen cilbentler öz asıl lisenziyalarını saqlay.

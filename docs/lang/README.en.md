@@ -23,7 +23,7 @@ ynh-fabrica reads the YunoHost wishlist, keeps only apps with free licenses, gen
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [Package catalog](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [Package catalog](https://chiuta.ro/ynh-fabrica/catalog/)
 - [Technical documentation (in Romanian)](../TEHNIC.md)
 
 License: Apache-2.0. The packaged apps keep their own upstream licenses.

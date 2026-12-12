@@ -23,7 +23,7 @@ ynh-fabrica list די wishlist פֿון YunoHost, האַלט נאָר אַפּל
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [קאַטאַלאָג פֿון פּעקלעך](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [קאַטאַלאָג פֿון פּעקלעך](https://chiuta.ro/ynh-fabrica/catalog/)
 - [טעכנישע דאָקומענטאַציע (אויף רומעניש)](../TEHNIC.md)
 
 לייסענס: Apache-2.0. די פֿאַרפּאַקטע אַפּלאַקאַציעס האַלטן זייערע אייגענע אָריגינעלע לייסענסן.

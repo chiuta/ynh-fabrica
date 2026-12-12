@@ -23,7 +23,7 @@ ynh-fabrica-ն կարդում է YunoHost-ի wishlist-ը, թողնում է մի
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [Փաթեթների կատալոգ](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [Փաթեթների կատալոգ](https://chiuta.ro/ynh-fabrica/catalog/)
 - [Տեխնիկական փաստաթղթեր (ռումիներեն)](../TEHNIC.md)
 
 Արտոնագիր՝ Apache-2.0։ Փաթեթավորված հավելվածները պահպանում են իրենց սկզբնական արտոնագրերը։

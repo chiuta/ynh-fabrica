@@ -23,7 +23,7 @@ ynh-fabrica wishlist YunoHost legit, applicationes tantum cum licentiis liberis 
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [Index fasciculorum](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [Index fasciculorum](https://chiuta.ro/ynh-fabrica/catalog/)
 - [Documenta technica (Romanice)](../TEHNIC.md)
 
 Licentia: Apache-2.0. Applicationes colligatae suas licentias originales servant.

@@ -23,7 +23,7 @@ ynh-fabrica YunoHost wishlist'ini okur, yalnızca özgür lisanslı uygulamalar�
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [Paket kataloğu](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [Paket kataloğu](https://chiuta.ro/ynh-fabrica/catalog/)
 - [Teknik belgeler (Romence)](../TEHNIC.md)
 
 Lisans: Apache-2.0. Paketlenen uygulamalar kendi özgün lisanslarını korur.

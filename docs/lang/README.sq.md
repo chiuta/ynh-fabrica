@@ -23,7 +23,7 @@ ynh-fabrica lexon wishlist-in e YunoHost, mban vetëm aplikacionet me licenca t�
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [Katalogu i paketave](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [Katalogu i paketave](https://chiuta.ro/ynh-fabrica/catalog/)
 - [Dokumentacioni teknik (në rumanisht)](../TEHNIC.md)
 
 Licenca: Apache-2.0. Aplikacionet e paketuara ruajnë licencat e tyre origjinale.

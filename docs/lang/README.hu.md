@@ -23,7 +23,7 @@ Az ynh-fabrica beolvassa a YunoHost wishlistjét, csak a szabad licencű alkalma
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [Csomagkatalógus](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [Csomagkatalógus](https://chiuta.ro/ynh-fabrica/catalog/)
 - [Műszaki dokumentáció (románul)](../TEHNIC.md)
 
 Licenc: Apache-2.0. A becsomagolt alkalmazások megtartják eredeti licencüket.

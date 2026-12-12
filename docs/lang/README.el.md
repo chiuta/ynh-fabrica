@@ -23,7 +23,7 @@
 sudo yunohost app install https://github.com/ORG/ID_ynh
 ```
 
-- [Κατάλογος πακέτων](https://chiuta.github.io/ynh-fabrica/catalog/)
+- [Κατάλογος πακέτων](https://chiuta.ro/ynh-fabrica/catalog/)
 - [Τεχνική τεκμηρίωση (στα ρουμανικά)](../TEHNIC.md)
 
 Άδεια: Apache-2.0. Οι εφαρμογές που πακετάρονται διατηρούν τις δικές τους αρχικές άδειες.
