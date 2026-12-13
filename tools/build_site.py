@@ -141,12 +141,24 @@ set(D[h]?h:(D[nl]?nl:"en"));
 """
 
 
+def add_script_hashes(page):
+    """script-src pe hash-uri SHA-256 în loc de 'unsafe-inline' (scripturile type=ld+json sunt date, nu cod)."""
+    import base64
+    import hashlib
+    import re
+    hs = [
+        "'sha256-" + base64.b64encode(hashlib.sha256(m.encode("utf-8")).digest()).decode() + "'"
+        for m in re.findall(r"<script>(.*?)</script>", page, re.S)
+    ]
+    return page.replace("script-src 'unsafe-inline'", "script-src " + " ".join(hs), 1)
+
+
 def main():
     for code in LANGS:
         p = readme_path(code)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(render_readme(code), encoding="utf-8")
-    (ROOT / "docs" / "index.html").write_text(render_page(), encoding="utf-8")
+    (ROOT / "docs" / "index.html").write_text(add_script_hashes(render_page()), encoding="utf-8")
     print(f"generate: {len(LANGS)} README-uri + docs/index.html")
 
 
