@@ -57,6 +57,10 @@ def render_readme(code):
 
 
 def render_page():
+    return add_script_hashes(_render_page())
+
+
+def _render_page():
     data = {c: {k: T[c][k] for k in KEYS} | {"name": LANGS[c][0], "dir": LANGS[c][1]} for c in LANGS}
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     unrev = json.dumps(UNREVIEWED)
@@ -158,7 +162,7 @@ def main():
         p = readme_path(code)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(render_readme(code), encoding="utf-8")
-    (ROOT / "docs" / "index.html").write_text(add_script_hashes(render_page()), encoding="utf-8")
+    (ROOT / "docs" / "index.html").write_text(render_page(), encoding="utf-8")
     print(f"generate: {len(LANGS)} README-uri + docs/index.html")
 
 
