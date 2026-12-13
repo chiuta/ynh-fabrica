@@ -43,13 +43,29 @@ def _headers(url):
     return h
 
 
+class _NoAuthLeak(urllib.request.HTTPRedirectHandler):
+    """urllib copiază antetele la redirecționare: tokenul nu trebuie să ajungă la altă gazdă decât api.github.com."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None and urllib.parse.urlparse(newurl).netloc != "api.github.com":
+            for k in [k for k in new.headers if k.lower() == "authorization"]:
+                del new.headers[k]
+            for k in [k for k in new.unredirected_hdrs if k.lower() == "authorization"]:
+                del new.unredirected_hdrs[k]
+        return new
+
+
+_opener = urllib.request.build_opener(_NoAuthLeak)
+
+
 def http_get(url, timeout=60):
     """GET politicos: pauză între apeluri (FORGE_DELAY, implicit 0.3 s) și reîncercări la 429/5xx."""
     time.sleep(float(os.environ.get("FORGE_DELAY", "0.3")))
     req = urllib.request.Request(url, headers=_headers(url))
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with _opener.open(req, timeout=timeout) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code in (429, 502, 503) and attempt < 3:
