@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pachete YunoHost neoficiale</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:52rem;margin:1rem auto;padding:0 1rem}
+article{border:1px solid #8884;border-radius:8px;padding:.5rem 1rem;margin:1rem 0}
+h2{margin:.2rem 0} .m{color:#666;font-size:.9rem} pre{overflow:auto;background:#8881;padding:.5rem}
+input{width:100%;padding:.6rem;font-size:1rem}
+</style></head><body>
+<h1>Pachete YunoHost neoficiale</h1>
+<p>Generate automat din <a href="https://apps.yunohost.org/wishlist">wishlist</a> și publicate doar după ce trec
+package_linter și package_check. Nu sunt susținute de proiectul YunoHost; folosește-le pe propria răspundere.</p>
+<input id="q" type="search" placeholder="Caută o aplicație…" aria-label="Caută">
+<div id="list">
+<p>Încă nu sunt pachete publicate.</p>
+</div>
+<script>
+document.getElementById('q').addEventListener('input',function(e){
+  var t=e.target.value.toLowerCase();
+  document.querySelectorAll('article').forEach(function(a){
+    a.style.display=a.dataset.q.indexOf(t)>-1?'':'none';
+  });
+});
+</script>
+</body></html>
