@@ -1,13 +1,13 @@
 # Stare împachetare YunoHost
 
-Actualizat: 2026-12-14
+Actualizat: 2026-12-16
 
 | Stare | Număr |
 |---|---|
 | passed | 0 |
-| pending | 234 |
+| pending | 231 |
 | failed | 0 |
-| generation-failed | 0 |
+| generation-failed | 3 |
 | needs-review | 250 |
 | rejected | 0 |
 | gone | 0 |
@@ -15,12 +15,16 @@ Actualizat: 2026-12-14
 
 Cheltuieli API luna aceasta (2026-12): **$0.00**
 
+## Cauze frecvente de eșec (pentru reglarea șabloanelor)
+
+- 3× generation-failed: manifest.toml lipsește după generare
+
 ## Publicate (au trecut linter + package_check)
 
 
 ## Coadă pe complexitate (în așteptare)
 
-- binary: 7
+- binary: 4
 - neclasificat: 139
 - node: 32
 - other: 11
@@ -285,5 +289,8 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 
 <details><summary>Eșuate</summary>
 
+- `docker-registry` (generation-failed, încercări: 1) — manifest.toml lipsește după generare
+- `fishnet` (generation-failed, încercări: 1) — manifest.toml lipsește după generare
+- `hyperion` (generation-failed, încercări: 1) — manifest.toml lipsește după generare
 
 </details>
