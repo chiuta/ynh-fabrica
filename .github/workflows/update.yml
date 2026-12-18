@@ -78,7 +78,7 @@ jobs:
         run: bash tools/setup_lxd.sh
       - name: Actualizare, verificare, publicare
         run: sg lxd -c "bash tools/build_one.sh"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: result-${{ matrix.app.id }}
