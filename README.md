@@ -31,3 +31,7 @@ Licență: Apache-2.0. Aplicațiile împachetate își păstrează licențele or
 [Sprijină proiectul](https://buymeacoffee.com/echo.of.the.strings)
 
 Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio)
+
+## Calitate și securitate
+
+Raportarea vulnerabilităților: [SECURITY.md](SECURITY.md) (alexio@trom.tf). Actualizări automate pentru GitHub Actions: Dependabot. Verificările rulează în fluxurile de lucru din `.github/workflows/` (ci, package, review); nu au fost rulate local în această trecere.
