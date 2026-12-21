@@ -1,16 +1,16 @@
 # Stare împachetare YunoHost
 
-Actualizat: 2026-12-16
+Actualizat: 2026-12-21
 
 | Stare | Număr |
 |---|---|
 | passed | 0 |
-| pending | 231 |
+| pending | 343 |
 | failed | 0 |
 | generation-failed | 3 |
-| needs-review | 250 |
+| needs-review | 139 |
 | rejected | 0 |
-| gone | 0 |
+| gone | 1 |
 | new | 0 |
 
 Cheltuieli API luna aceasta (2026-12): **$0.00**
@@ -24,13 +24,14 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 
 ## Coadă pe complexitate (în așteptare)
 
-- binary: 4
-- neclasificat: 139
-- node: 32
-- other: 11
-- php: 13
-- python: 23
-- source-build: 9
+- binary: 7
+- docker: 5
+- neclasificat: 150
+- node: 65
+- other: 17
+- php: 29
+- python: 53
+- source-build: 17
 
 <details><summary>Necesită verificare manuală (licență / upstream / draft)</summary>
 
@@ -54,7 +55,6 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 - `chaskiq` — licență nedetectată/non-standard
 - `chatwoot` — licență nedetectată/non-standard
 - `ckan` — licență nedetectată/non-standard
-- `claper` — upstream doar Docker: nu se poate împacheta automat
 - `clipbucket` — licență nedetectată/non-standard
 - `cloudtube` — upstream pe gazdă fără API suportat: verifică licența manual
 - `coquelicot` — există deja un draft: https://github.com/YunoHost-Apps/coquelicot_ynh
@@ -76,7 +76,6 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 - `gollum` — există deja un draft: https://github.com/YunoHost-Apps/gollum_ynh
 - `graylog` — licență nedetectată/non-standard
 - `habitica` — licență nedetectată/non-standard
-- `hauk` — upstream doar Docker: nu se poate împacheta automat
 - `haunt` — upstream pe gazdă fără API suportat: verifică licența manual
 - `hi-events` — licență nedetectată/non-standard
 - `hoodik` — licență nedetectată/non-standard
@@ -89,7 +88,6 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 - `kasm` — upstream pe gazdă fără API suportat: verifică licența manual
 - `kitchenowl` — există deja un draft: https://github.com/YunoHost-Apps/kitchenowl_ynh
 - `known` — licență nedetectată/non-standard
-- `koreader-sync-server` — upstream doar Docker: nu se poate împacheta automat
 - `kurrier` — licență nedetectată/non-standard
 - `lauti` — fișier de licență negăsit
 - `limejourney` — licență nedetectată/non-standard
@@ -98,7 +96,6 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 - `littlefedi` — upstream pe gazdă fără API suportat: verifică licența manual
 - `lobe-chat` — licență nedetectată/non-standard
 - `locomotivecms` — licență nedetectată/non-standard
-- `loomio` — upstream doar Docker: nu se poate împacheta automat
 - `loxya` — licență nedetectată/non-standard
 - `lyrion-music-server` — licență nedetectată/non-standard
 - `mayan-edms` — licență GitLab nerecunoscută: other
@@ -122,167 +119,60 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 - `padloc` — licență nedetectată/non-standard
 - `pangolin` — licență nedetectată/non-standard
 - `panoramax` — API gitlab: HTTP Error 404: Not Found
-- `passbolt` — upstream doar Docker: nu se poate împacheta automat
 - `phorge` — API gitlab: Expecting value: line 1 column 1 (char 0)
 - `pia` — există deja un draft: https://github.com/YunoHost-Apps/pia_ynh
-- `picsur` — licență necunoscută
-- `pinchflat` — licență necunoscută
-- `pinka` — licență necunoscută
-- `pinry` — licență necunoscută
-- `pixeleye` — licență necunoscută
-- `plane` — licență necunoscută
-- `plasmic` — licență necunoscută
-- `plausible-analytics` — licență necunoscută
-- `pluto-jl` — licență necunoscută
-- `podfetch` — licență necunoscută
-- `polis` — licență necunoscută
-- `pollen` — licență necunoscută
-- `posse-party` — licență necunoscută
-- `pritunl` — licență necunoscută
-- `privategpt` — licență necunoscută
-- `pronouns-cc` — licență necunoscută
+- `pinka` — licență nedetectată/non-standard
+- `plausible-analytics` — upstream doar Docker: nu se poate împacheta automat
+- `posse-party` — licență nedetectată/non-standard
+- `pritunl` — licență nedetectată/non-standard
 - `protonmail-bridge` — există deja un draft: https://github.com/YunoHost-Apps/protonmail-bridge_ynh
 - `proxigram` — există deja un draft: https://github.com/YunoHost-Apps/proxigram_ynh
-- `psono` — licență necunoscută
-- `puter` — licență necunoscută
-- `pyfedi` — licență necunoscută
-- `qfieldcloud` — licență necunoscută
-- `qgis-server` — licență necunoscută
-- `qwc2` — licență necunoscută
-- `racktables` — licență necunoscută
-- `rackula` — licență necunoscută
-- `radicle-seed-node` — licență necunoscută
-- `raspap` — licență necunoscută
-- `rawgraph` — licență necunoscută
-- `read-the-docs` — licență necunoscută
-- `readur` — licență necunoscută
-- `redash` — licență necunoscută
-- `reitti` — licență necunoscută
-- `renovate` — licență necunoscută
-- `request-tracker` — licență necunoscută
+- `radicle-seed-node` — API gitlab: Expecting value: line 1 column 1 (char 0)
+- `request-tracker` — upstream doar Docker: nu se poate împacheta automat
 - `restreamer` — upstream pe gazdă fără API suportat: verifică licența manual
-- `retroshare` — licență necunoscută
-- `romm` — licență necunoscută
-- `rs-short` — licență necunoscută
-- `rss-proxy` — licență necunoscută
-- `rsspub` — licență necunoscută
-- `rustypaste` — licență necunoscută
-- `rybbit` — licență necunoscută
-- `saltcorn` — licență necunoscută
+- `retroshare` — licență nedetectată/non-standard
+- `rss-proxy` — licență nedetectată/non-standard
 - `sat` — există deja un draft: https://github.com/YunoHost-Apps/sat_ynh
-- `scanopy` — licență necunoscută
 - `scenarichainserver` — upstream pe gazdă fără API suportat: verifică licența manual
-- `schleuder-web` — licență necunoscută
+- `schleuder-web` — API gitlab: Expecting value: line 1 column 1 (char 0)
 - `scribe` — există deja un draft: https://github.com/YunoHost-Apps/scribe_ynh
-- `seatsurfing` — licență necunoscută
-- `self-hosted-google-fonts` — licență necunoscută
-- `semantic-mediawiki` — licență necunoscută
-- `sentry` — licență necunoscută
-- `sftpgo` — licență necunoscută
+- `semantic-mediawiki` — licență nedetectată/non-standard
+- `sentry` — licență nedetectată/non-standard
 - `shadowsocks` — există deja un draft: https://github.com/YunoHost-Apps/shadowsocks_ynh
-- `sharry` — licență necunoscută
-- `shelfmark` — licență necunoscută
-- `shiny-server` — licență necunoscută
-- `shynet` — licență necunoscută
-- `sickchill` — licență necunoscută
-- `signal-proxy` — licență necunoscută
-- `simplelogin` — licență necunoscută
-- `sintoniza` — licență necunoscută
+- `shiny-server` — licență nedetectată/non-standard
+- `signal-proxy` — upstream doar Docker: nu se poate împacheta automat
 - `slidge-bundle` — upstream pe gazdă fără API suportat: verifică licența manual
-- `slipshow` — licență necunoscută
-- `smokeping` — licență necunoscută
-- `socialhome` — licență necunoscută
-- `solidtime` — licență necunoscută
-- `sosse` — licență necunoscută
+- `slipshow` — licență nedetectată/non-standard
+- `socialhome` — licență nedetectată/non-standard
 - `sourcehut` — upstream pe gazdă fără API suportat: verifică licența manual
 - `spacebar` — upstream pe gazdă fără API suportat: verifică licența manual
 - `sphinx` — există deja un draft: https://github.com/YunoHost-Apps/sphinx_ynh
-- `sphinx-password-storage` — licență necunoscută
-- `spliit` — licență necunoscută
-- `starling` — licență necunoscută
-- `stingle-api` — licență necunoscută
-- `stoat` — licență necunoscută
-- `storj` — licență necunoscută
-- `storyden` — licență necunoscută
-- `strapi` — licență necunoscută
-- `strava-statistics` — licență necunoscută
-- `suitecrm` — licență necunoscută
-- `sunshine` — licență necunoscută
-- `supabase` — licență necunoscută
+- `starling` — licență GitLab nerecunoscută: gpl-3.0+
+- `strapi` — licență nedetectată/non-standard
 - `super-productivity` — upstream pe gazdă fără API suportat: verifică licența manual
-- `suwayomi` — licență necunoscută
 - `sympa` — există deja un draft: https://github.com/YunoHost-Apps/sympa_ynh
-- `syspass` — licență necunoscută
-- `tabby-web-service` — licență necunoscută
-- `tahoe-lafs` — licență necunoscută
-- `taiga` — licență necunoscută
-- `taskchampion-sync-server` — licență necunoscută
-- `tasks-md` — licență necunoscută
-- `taskwarrior` — licență necunoscută
-- `teable` — licență necunoscută
-- `teddy-io` — licență necunoscută
-- `tee-worlds` — licență necunoscută
-- `teleport` — licență necunoscută
-- `tenzu` — licență necunoscută
-- `terminus` — licență necunoscută
-- `termix` — licență necunoscută
-- `teslamate` — licență necunoscută
-- `textbee` — licență necunoscută
-- `theia-ide` — licență necunoscută
-- `thunderdome` — licență necunoscută
-- `tibillet` — licență necunoscută
-- `ticker-by-systemli` — licență necunoscută
-- `tileserver-gl` — licență necunoscută
-- `timetagger` — licență necunoscută
-- `tmate` — licență necunoscută
-- `tnyr-me` — licență necunoscută
-- `tootgroup` — licență necunoscută
-- `tootik` — licență necunoscută
-- `tourgaze` — licență necunoscută
-- `trek` — licență necunoscută
-- `trivy` — licență necunoscută
+- `tahoe-lafs` — licență nedetectată/non-standard
+- `teable` — licență nedetectată/non-standard
+- `tee-worlds` — licență nedetectată/non-standard
+- `tenzu` — licență nedetectată/non-standard
+- `teslamate` — upstream doar Docker: nu se poate împacheta automat
+- `tileserver-gl` — licență nedetectată/non-standard
+- `tmate` — licență nedetectată/non-standard
 - `tryton` — upstream pe gazdă fără API suportat: verifică licența manual
-- `tube-archivist` — licență necunoscută
-- `tubesync` — licență necunoscută
 - `tutao` — există deja un draft: https://github.com/YunoHost-Apps/tutao_ynh
-- `twake-app` — licență necunoscută
-- `twenty` — licență necunoscută
-- `typst` — licență necunoscută
-- `univer` — licență necunoscută
-- `upmpdcli` — licență necunoscută
-- `urlaubsverwaltung` — licență necunoscută
-- `urlwatch` — licență necunoscută
-- `uwazi` — licență necunoscută
-- `vernissage` — licență necunoscută
-- `viestireports` — licență necunoscută
-- `vod2podrss` — licență necunoscută
-- `voyantserver` — licență necunoscută
+- `twenty` — licență nedetectată/non-standard
+- `urlwatch` — licență nedetectată/non-standard
 - `vpn-server` — upstream pe gazdă fără API suportat: verifică licența manual
-- `webhook-site` — licență necunoscută
-- `webstudio` — licență necunoscută
-- `webterminal` — licență necunoscută
-- `webthings-gateway` — licență necunoscută
-- `wg-access-server` — licență necunoscută
-- `whishper` — licență necunoscută
+- `webhook-site` — licență nedetectată/non-standard
 - `wikisuite` — upstream pe gazdă fără API suportat: verifică licența manual
-- `wildduck` — licență necunoscută
-- `windmill` — licență necunoscută
+- `windmill` — licență nedetectată/non-standard
 - `wisemapping` — există deja un draft: https://github.com/YunoHost-Apps/wisemapping_ynh
-- `wishthis` — licență necunoscută
-- `workadventure` — licență necunoscută
-- `wrp` — licență necunoscută
-- `xbrowsersync` — licență necunoscută
-- `xibo` — licență necunoscută
+- `workadventure` — licență nedetectată/non-standard
 - `xonotic` — upstream pe gazdă fără API suportat: verifică licența manual
-- `yggdrasil` — licență necunoscută
-- `yolo-jukebox` — licență necunoscută
+- `yggdrasil` — licență nedetectată/non-standard
+- `yolo-jukebox` — licență GitLab nerecunoscută: lipsă
 - `your-spotify` — există deja un draft: https://github.com/YunoHost-Apps/your_spotify_ynh
-- `yuvomi` — licență necunoscută
-- `zaibu` — licență necunoscută
 - `zammad` — există deja un draft: https://github.com/YunoHost-Apps/zammad_ynh
-- `zigbee2mqtt-io` — licență necunoscută
-- `znc` — licență necunoscută
-- `zoneminder` — licență necunoscută
 - `zulip` — există deja un draft: https://github.com/YunoHost-Apps/zulip_ynh
 
 </details>
