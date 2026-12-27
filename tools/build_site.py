@@ -17,6 +17,9 @@ INSTALL_CMD = "sudo yunohost app install https://github.com/ORG/ID_ynh"
 UNREVIEWED = [c for c in LANGS if c not in ("ro", "en")]
 
 
+QUALITY = '## Calitate și securitate\n\nRaportarea vulnerabilităților: [SECURITY.md](SECURITY.md) (alexio@trom.tf). Actualizări automate pentru GitHub Actions: Dependabot. Verificările rulează în fluxurile de lucru din `.github/workflows/` (ci, package, review); nu au fost rulate local în această trecere.'
+
+
 def readme_path(code):
     return ROOT / ("README.md" if code == "ro" else f"docs/lang/README.{code}.md")
 
@@ -53,6 +56,8 @@ def render_readme(code):
     if code in UNREVIEWED:
         out += [f"_{t['mt']}_", ""]
     out += [COPYRIGHT, ""]
+    if code == "ro":
+        out += [QUALITY, ""]
     return "\n".join(out)
 
 
