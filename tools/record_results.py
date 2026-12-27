@@ -20,8 +20,8 @@ def main():
         if cost:
             add_spend(datetime.date.today().strftime("%Y-%m"), cost)   # și rulările de probă costă
             e["cost_usd"] = round(e.get("cost_usd", 0.0) + cost, 4)
-        if str(r.get("detail", "")).startswith("DRY_RUN"):
-            continue                      # rulările de probă nu modifică coada
+        if r.get("dry_run") or str(r.get("detail", "")).startswith("DRY_RUN") or r["status"] in ("infra", "ready"):
+            continue                      # probele și erorile de infrastructură nu modifică starea aplicației
         today = datetime.date.today().isoformat()
         e["detail"] = r.get("detail", "")[:300]
         if r["status"] == "update-failed":

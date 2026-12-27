@@ -62,7 +62,6 @@ jobs:
       MAX_BUDGET_USD: ${{ vars.MAX_BUDGET_USD || '2.00' }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       FABRICA_ORG: ${{ vars.FABRICA_ORG }}
-      GH_TOKEN: ${{ secrets.FABRICA_TOKEN }}
       DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
     permissions:
       contents: read
@@ -76,21 +75,57 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code
       - name: LXD pentru package_check (vezi tools/setup_lxd.sh)
         run: bash tools/setup_lxd.sh
-      - name: Actualizare, verificare, publicare
+      - name: Actualizare și verificare
         run: sg lxd -c "bash tools/build_one.sh"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: result-${{ matrix.app.id }}
+          name: gen-${{ matrix.app.id }}
           path: |
             results/
             work/*.log
           retention-days: 14
 
+  publish:
+    needs: [pick, update]
+    if: always() && needs.pick.outputs.count != '0'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.pick.outputs.apps) }}
+    env:
+      MODE: update
+      NEW_TAG: ${{ matrix.app.new_tag }}
+      APP_ID: ${{ matrix.app.id }}
+      APP_NAME: ${{ matrix.app.name }}
+      FABRICA_ORG: ${{ vars.FABRICA_ORG }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        continue-on-error: true   # jobul de generare poate să nu fi produs nimic
+        with:
+          name: gen-${{ matrix.app.id }}
+          path: ${{ runner.temp }}/gen
+      - name: Publicare (fără Claude)
+        env:
+          GH_TOKEN: ${{ secrets.FABRICA_TOKEN }}
+        run: bash tools/publish.sh "$RUNNER_TEMP/gen/results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.app.id }}
+          path: results/result-*.json
+          if-no-files-found: ignore
+
   record:
     permissions:
       contents: write
-    needs: [pick, update]
+    needs: [pick, update, publish]
     if: always() && needs.pick.outputs.count != '0'
     runs-on: ubuntu-26.04
     timeout-minutes: 10

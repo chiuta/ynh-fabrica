@@ -45,7 +45,7 @@ def make_exec(p, text):
 
 
 class Pipeline(unittest.TestCase):
-    def run_build(self, levels, linter_errors="[]"):
+    def run_build(self, levels, linter_errors="[]", claude=FAKE_CLAUDE, extra=None):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp, True)
         repo = tmp / "r"
@@ -59,12 +59,14 @@ class Pipeline(unittest.TestCase):
         (w / "venv" / "bin" / "python").symlink_to(shutil.which("python3"))
         bindir = tmp / "bin"
         bindir.mkdir()
-        make_exec(bindir / "claude", FAKE_CLAUDE)
+        make_exec(bindir / "claude", claude)
         env = {**os.environ, "PATH": f"{bindir}:{os.environ['PATH']}", "DRY_RUN": "1", "FAKE_LEVELS": levels,
                "APP_ID": "demo", "APP_NAME": "Demo", "APP_UPSTREAM": "https://example.org/demo",
-               "APP_LICENSE": "MIT", "APP_DESCRIPTION": "d", "ARCHETYPE": "static"}
+               "APP_LICENSE": "MIT", "APP_DESCRIPTION": "d", "ARCHETYPE": "static", **(extra or {})}
+        self.repo = repo
         p = subprocess.run(["bash", str(repo / "tools" / "build_one.sh")], env=env, capture_output=True, text=True)
-        return p, json.loads((repo / "results" / "result-demo.json").read_text())
+        f = repo / "results" / "result-demo.json"
+        return p, json.loads(f.read_text()) if f.exists() else None
 
     def test_pass_first_time(self):
         _, r = self.run_build("4")
@@ -85,6 +87,17 @@ class Pipeline(unittest.TestCase):
     def test_linter_error_blocks(self):
         _, r = self.run_build("4", linter_errors='["Manifest.bad"]')
         self.assertEqual(r["status"], "failed")
+
+    def test_bad_key_is_infra(self):
+        p, r = self.run_build("4", claude='#!/usr/bin/env bash\necho "Invalid API key" >&2\nexit 1\n')
+        self.assertEqual((r["status"], p.returncode), ("infra", 1))
+        self.assertIn("Invalid API key", r["detail"])
+
+    def test_no_publish_in_generate_step(self):
+        self.run_build("4", extra={"DRY_RUN": "0"})
+        ready = json.loads((self.repo / "results" / "ready-demo.json").read_text())
+        self.assertEqual(ready["status"], "ready")
+        self.assertTrue((self.repo / "results" / "pkg-demo" / "manifest.toml").is_file())
 
 
 if __name__ == "__main__":
