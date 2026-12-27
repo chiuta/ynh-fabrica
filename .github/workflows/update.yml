@@ -77,7 +77,7 @@ jobs:
         run: bash tools/setup_lxd.sh
       - name: Actualizare și verificare
         run: sg lxd -c "bash tools/build_one.sh"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: gen-${{ matrix.app.id }}
@@ -115,7 +115,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.FABRICA_TOKEN }}
         run: bash tools/publish.sh "$RUNNER_TEMP/gen/results"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: result-${{ matrix.app.id }}
