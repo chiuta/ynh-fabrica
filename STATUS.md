@@ -1,16 +1,16 @@
 # Stare împachetare YunoHost
 
-Actualizat: 2026-12-23
+Actualizat: 2026-12-28
 
 | Stare | Număr |
 |---|---|
 | passed | 0 |
-| pending | 340 |
+| pending | 338 |
 | failed | 0 |
 | generation-failed | 6 |
-| needs-review | 139 |
+| needs-review | 140 |
 | rejected | 0 |
-| gone | 1 |
+| gone | 2 |
 | new | 0 |
 
 Cheltuieli API luna aceasta (2026-12): **$0.00**
@@ -24,14 +24,15 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 
 ## Coadă pe complexitate (în așteptare)
 
-- binary: 4
-- docker: 5
-- neclasificat: 150
-- node: 65
-- other: 17
-- php: 29
-- python: 53
-- source-build: 17
+- binary: 12
+- docker: 9
+- neclasificat: 50
+- node: 103
+- other: 21
+- php: 37
+- python: 78
+- source-build: 27
+- static: 1
 
 <details><summary>Necesită verificare manuală (licență / upstream / draft)</summary>
 
@@ -46,6 +47,7 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 - `beeper` — upstream pe gazdă fără API suportat: verifică licența manual
 - `bibliogenius` — upstream pe gazdă fără API suportat: verifică licența manual
 - `bitmessage` — licență nedetectată/non-standard
+- `booklore` — upstream doar Docker: nu se poate împacheta automat
 - `bpmn-io` — upstream pe gazdă fără API suportat: verifică licența manual
 - `budibase` — licență nedetectată/non-standard
 - `cactus-comments` — upstream pe gazdă fără API suportat: verifică licența manual
@@ -98,6 +100,7 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 - `locomotivecms` — licență nedetectată/non-standard
 - `loxya` — licență nedetectată/non-standard
 - `lyrion-music-server` — licență nedetectată/non-standard
+- `mail-archiver` — upstream doar Docker: nu se poate împacheta automat
 - `mayan-edms` — licență GitLab nerecunoscută: other
 - `mediagoblin` — există deja un draft: https://github.com/YunoHost-Apps/mediagoblin_ynh
 - `medusa` — există deja un draft: https://github.com/YunoHost-Apps/medusa_ynh
@@ -122,13 +125,13 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 - `phorge` — API gitlab: Expecting value: line 1 column 1 (char 0)
 - `pia` — există deja un draft: https://github.com/YunoHost-Apps/pia_ynh
 - `pinka` — licență nedetectată/non-standard
-- `plausible-analytics` — upstream doar Docker: nu se poate împacheta automat
+- `pollen` — upstream doar Docker: nu se poate împacheta automat
 - `posse-party` — licență nedetectată/non-standard
 - `pritunl` — licență nedetectată/non-standard
 - `protonmail-bridge` — există deja un draft: https://github.com/YunoHost-Apps/protonmail-bridge_ynh
 - `proxigram` — există deja un draft: https://github.com/YunoHost-Apps/proxigram_ynh
 - `radicle-seed-node` — API gitlab: Expecting value: line 1 column 1 (char 0)
-- `request-tracker` — upstream doar Docker: nu se poate împacheta automat
+- `reitti` — upstream doar Docker: nu se poate împacheta automat
 - `restreamer` — upstream pe gazdă fără API suportat: verifică licența manual
 - `retroshare` — licență nedetectată/non-standard
 - `rss-proxy` — licență nedetectată/non-standard
@@ -140,7 +143,6 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 - `sentry` — licență nedetectată/non-standard
 - `shadowsocks` — există deja un draft: https://github.com/YunoHost-Apps/shadowsocks_ynh
 - `shiny-server` — licență nedetectată/non-standard
-- `signal-proxy` — upstream doar Docker: nu se poate împacheta automat
 - `slidge-bundle` — upstream pe gazdă fără API suportat: verifică licența manual
 - `slipshow` — licență nedetectată/non-standard
 - `socialhome` — licență nedetectată/non-standard
@@ -155,13 +157,13 @@ Cheltuieli API luna aceasta (2026-12): **$0.00**
 - `teable` — licență nedetectată/non-standard
 - `tee-worlds` — licență nedetectată/non-standard
 - `tenzu` — licență nedetectată/non-standard
-- `teslamate` — upstream doar Docker: nu se poate împacheta automat
 - `tileserver-gl` — licență nedetectată/non-standard
 - `tmate` — licență nedetectată/non-standard
 - `tryton` — upstream pe gazdă fără API suportat: verifică licența manual
 - `tutao` — există deja un draft: https://github.com/YunoHost-Apps/tutao_ynh
 - `twenty` — licență nedetectată/non-standard
 - `urlwatch` — licență nedetectată/non-standard
+- `vernissage` — upstream doar Docker: nu se poate împacheta automat
 - `vpn-server` — upstream pe gazdă fără API suportat: verifică licența manual
 - `webhook-site` — licență nedetectată/non-standard
 - `wikisuite` — upstream pe gazdă fără API suportat: verifică licența manual
