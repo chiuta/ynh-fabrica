@@ -1,6 +1,6 @@
 # Stare împachetare YunoHost
 
-Actualizat: 2026-12-28
+Actualizat: 2026-12-30
 
 | Stare | Număr |
 |---|---|
